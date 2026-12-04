@@ -4,6 +4,22 @@
 
 Barangay Alaga is a web-based barangay healthcare appointment management system that allows residents to schedule and manage healthcare appointments while enabling barangay healthcare staff and administrators to oversee appointment records.
 
+## Live Deployment
+
+- **Application:** https://barangay-alaga.onrender.com
+- **Repository:** https://github.com/biancabeatrizferenal/BarangayAlaga-Ferenal-BiancaBeatriz-G5
+- **Final SRS:** [Download PDF](docs/BarangayAlaga-Ferenal-BiancaBeatriz-G5-SRS.pdf)
+
+## Evaluation Accounts
+
+| Role | Username | Test Password |
+|---|---|---|
+| Administrator | `admin` | `Admintester` |
+| Healthcare Staff | `staff` | `Stafftester` |
+| Resident | `user` | `Usertester` |
+
+These are intended demonstration credentials; verify all three on the deployed site before submission. Use fictional data only.
+
 ## Project Information
 
 - **System Name:** Barangay Alaga
@@ -11,7 +27,7 @@ Barangay Alaga is a web-based barangay healthcare appointment management system 
 - **Course:** CSIT327 – Information Management 2
 - **Section:** G5
 - **Institution:** Cebu Institute of Technology – University
-- **Project Development:** PD3 – Application Hardening
+- **Project Development:** PD4 – Deployment and Final SRS
 - **Core Feature:** Healthcare Appointment Booking and Management
 
 ## Technology Stack
@@ -25,6 +41,10 @@ Barangay Alaga is a web-based barangay healthcare appointment management system 
 | Development Environment | Visual Studio Code |
 | Version Control | Git and GitHub |
 | Automated Testing | Django Test Framework |
+| Hosting | Render |
+| Production Server | Gunicorn 27.0.1 |
+| Static Files | WhiteNoise 6.12.0 |
+| Local Python | 3.14.7 |
 
 ## Existing Application Features
 
@@ -184,6 +204,8 @@ Configure the following environment variables using your own PostgreSQL or Supab
 ```env
 DJANGO_SECRET_KEY=your-secret-key
 DJANGO_DEBUG=True
+DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
+DJANGO_CSRF_TRUSTED_ORIGINS=
 
 DB_NAME=postgres
 DB_USER=your-database-user
@@ -364,7 +386,7 @@ python manage.py test appointments
 | `test_database_prevents_duplicate_active_slot` | Pass |
 | `test_cancellation_requires_csrf_token` | Pass |
 
-### Final Regression Test Results
+### PD3 Final Regression Test Results
 
 | Metric | Result |
 |---|---|
@@ -463,15 +485,80 @@ Working branches are retained for project development verification.
 | [#10](https://github.com/biancabeatrizferenal/BarangayAlaga-Ferenal-BiancaBeatriz-G5/pull/10) | `hardening/validation-error-handling` | Validation and custom error pages |
 | [#6](https://github.com/biancabeatrizferenal/BarangayAlaga-Ferenal-BiancaBeatriz-G5/pull/6) | `develop` | Combined PD2 and PD3 release |
 
+## PD4 Deployment
+
+The application was deployed from `main` as a Render Web Service using the existing hosted Supabase PostgreSQL database.
+
+### Deployment Steps Followed
+
+1. Installed Gunicorn and WhiteNoise and updated `requirements.txt`.
+2. Configured production security, allowed hosts, trusted CSRF origins, and static file collection.
+3. Created `build.sh` to install dependencies, collect static files, apply migrations, and run Django system checks.
+4. Merged deployment work branches into `develop`, then merged `develop` into `main`.
+5. Connected the GitHub repository to Render and selected the `main` branch and free instance.
+6. Configured environment variables using a private Django secret key and hosted PostgreSQL credentials.
+7. Configured the build and start commands below and deployed the service.
+8. Verified the public HTTPS login page, CSS loading, Gunicorn startup, and custom 404 page in incognito mode.
+
+| Render Setting | Value |
+|---|---|
+| Runtime | Python |
+| Branch | `main` |
+| Build Command | `bash build.sh` |
+| Start Command | `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT` |
+| Instance | Free |
+| Database | Supabase PostgreSQL |
+
+### Production Environment Variables
+
+```env
+PYTHON_VERSION=3.14.7
+DJANGO_SECRET_KEY=your-private-production-secret
+DJANGO_DEBUG=False
+DJANGO_ALLOWED_HOSTS=barangay-alaga.onrender.com
+DJANGO_CSRF_TRUSTED_ORIGINS=https://barangay-alaga.onrender.com
+DB_NAME=postgres
+DB_USER=your-database-user
+DB_PASSWORD=your-database-password
+DB_HOST=your-database-host
+DB_PORT=5432
+```
+
+The values above are configuration examples, not actual secrets. Use the actual hosted database connection values in Render. Never commit the real `.env` file. Production uses HTTPS, secure cookies, WhiteNoise for collected static assets, and SSL for PostgreSQL connections.
+
+### PD4 Working Branches and Pull Requests
+
+| PR | Branch | Purpose |
+|---|---|---|
+| #13 | `deploy/production-settings` | Production settings and static files |
+| #14 | `deploy/render-configuration` | Render build script |
+| #15 | `develop` | Production deployment release |
+| #16 | `docs/final-srs` | Final SRS |
+| Pending | `docs/deployment-readme` | Deployment documentation |
+
+### Production Verification
+
+- Render reported the service live and Gunicorn running.
+- The deployed login page and CSS returned HTTP 200.
+- The custom 404 page was verified in an incognito window.
+- Local migration checks showed all migrations applied to the configured hosted database.
+- Active accounts exist for all three roles. Live login and core-feature checks must be confirmed before submission.
+- The 30 passing automated tests were recorded during PD3, before production configuration changes.
+
 ## Known Limitations and Remaining Tasks
 
-The following enhancements are deferred to a future development increment because PD3 focuses exclusively on hardening existing features.
+The following enhancements remain future work and are not included in the PD4 release.
 
 | Remaining Task | Priority | Target Increment |
 |---|---|---|
-| Appointment notifications | High | PD4 |
-| Appointment search and filtering | Medium | PD4 |
-| Healthcare announcements | Medium | PD4 |
+| Appointment notifications | High | Future work |
+| Appointment search and filtering | Medium | Future work |
+| Healthcare announcements | Medium | Future work |
+
+### Production Limitations
+
+- Free Render hosting may sleep during inactivity, causing a slower first request.
+- Persistent profile photo storage is not configured. Uploaded photos may not display in production or survive redeployment.
 
 ### Outstanding Issue
 
@@ -490,6 +577,19 @@ The required PD3 report filename is:
 ```text
 BarangayAlaga-Ferenal-BiancaBeatriz-G5-PD3.pdf
 ```
+
+## Final SRS
+
+[BarangayAlaga-Ferenal-BiancaBeatriz-G5-SRS.pdf](docs/BarangayAlaga-Ferenal-BiancaBeatriz-G5-SRS.pdf)
+
+## Project Development 4 Deliverables
+
+- Public HTTPS deployment on Render
+- Hosted Supabase PostgreSQL database
+- Gunicorn and WhiteNoise production configuration
+- Automated production build script
+- Final Software Requirements Specification
+- Deployment documentation and evaluation accounts
 
 ## Project Development 3 Deliverables
 
