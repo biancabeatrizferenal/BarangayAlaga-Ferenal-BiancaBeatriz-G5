@@ -29,3 +29,9 @@ Desktop.ini
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Production collected static files
+/staticfiles/
+
+# Local uploaded media
+/media/
