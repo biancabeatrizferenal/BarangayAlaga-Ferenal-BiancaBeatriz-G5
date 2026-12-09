@@ -1,3 +1,4 @@
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -132,9 +133,25 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{% static 'css/alaga.css' %}">
 </head>
 
-<body>
+<body class="workspace page-staff_appointment_list">
+<aside class="workspace-nav" aria-label="Main navigation">
+    <a class="workspace-brand" href="{% url 'dashboard' %}"><span class="brand-mark" aria-hidden="true">+</span><span>Barangay Alaga<small>COMMUNITY HEALTHCARE</small></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <a href="{% url 'dashboard' %}" class="side-link">Dashboard</a>
+    {% if request.user.role == 'resident' %}
+    <a href="{% url 'appointments:create' %}" class="side-link">Book appointment</a>
+    <a href="{% url 'appointments:list' %}" class="side-link active" aria-current="page">My appointments</a>
+    {% elif request.user.role == 'staff' %}
+    <a href="{% url 'appointments:staff_list' %}" class="side-link active" aria-current="page">Manage appointments</a>
+    {% elif request.user.role == 'admin' %}
+    <a href="{% url 'appointments:admin_list' %}" class="side-link active" aria-current="page">All appointments</a>
+    {% endif %}
+    <a href="{% url 'profile' %}" class="side-link">My profile</a>
+    <div class="workspace-account"><span class="account-initial">{{ request.user.username|first|upper }}</span><span>{{ request.user.get_username }}<small>{{ request.user.get_role_display }}</small></span></div>
+</aside>
 
     <nav class="navbar">
         <div class="brand">Barangay Alaga</div>

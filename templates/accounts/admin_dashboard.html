@@ -1,3 +1,4 @@
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -177,9 +178,25 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{% static 'css/alaga.css' %}">
 </head>
 
-<body>
+<body class="workspace page-admin_dashboard">
+<aside class="workspace-nav" aria-label="Main navigation">
+    <a class="workspace-brand" href="{% url 'dashboard' %}"><span class="brand-mark" aria-hidden="true">+</span><span>Barangay Alaga<small>COMMUNITY HEALTHCARE</small></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <a href="{% url 'dashboard' %}" class="side-link active" aria-current="page">Dashboard</a>
+    {% if request.user.role == 'resident' %}
+    <a href="{% url 'appointments:create' %}" class="side-link">Book appointment</a>
+    <a href="{% url 'appointments:list' %}" class="side-link">My appointments</a>
+    {% elif request.user.role == 'staff' %}
+    <a href="{% url 'appointments:staff_list' %}" class="side-link">Manage appointments</a>
+    {% elif request.user.role == 'admin' %}
+    <a href="{% url 'appointments:admin_list' %}" class="side-link">All appointments</a>
+    {% endif %}
+    <a href="{% url 'profile' %}" class="side-link">My profile</a>
+    <div class="workspace-account"><span class="account-initial">{{ request.user.username|first|upper }}</span><span>{{ request.user.get_username }}<small>{{ request.user.get_role_display }}</small></span></div>
+</aside>
 
     <nav class="navbar">
         <div class="brand">
@@ -212,6 +229,7 @@
     <main class="container">
 
         <section class="welcome-card">
+            <span class="welcome-kicker">YOUR COMMUNITY HEALTH PORTAL</span>
             <h1>
                 Welcome, {{ request.user.first_name|default:request.user.username }}!
             </h1>
@@ -229,7 +247,7 @@
 
         <div class="card-grid">
 
-            <div class="feature-card">
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg></span>
                 <h3>User Management</h3>
 
                 <p>
@@ -243,7 +261,7 @@
                 </span>
             </div>
 
-            <div class="feature-card">
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></span>
                 <h3>Healthcare Appointments</h3>
 
                 <p>
@@ -257,7 +275,7 @@
                 </a>
             </div>
 
-            <div class="feature-card">
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg></span>
                 <h3>System Overview</h3>
 
                 <p>
