@@ -11,3 +11,63 @@
 :root{--paper:#f7f7f8;--soft:#f0f0f1;--line:#dedee1;--muted:#626267;--ink:#252525;--shadow:0 3px 14px #20202008}
 .workspace-nav{padding:24px 16px;gap:5px}.workspace-brand small,.workspace-account small,.nav-caption{color:#ddd}.side-link{display:flex;align-items:center;gap:10px;color:white;padding:11px 12px;border:0;text-align:left}.side-link svg{width:18px;height:18px;flex:none}.side-link.active{box-shadow:none;background:#751c2b}.side-link:hover{background:#601421}.workspace-account{display:block;border-color:#ffffff30;padding-top:16px}.account-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}.account-initial{background:#751c2b;color:white;object-fit:cover;width:40px;height:40px}.account-name{min-width:0;font-weight:650}.account-actions{display:grid;gap:3px}.account-actions form{margin:0}.account-actions button{width:100%;background:transparent;cursor:pointer}.account-actions button:hover{background:#601421}.workspace-context{font-size:13px;color:var(--muted)}.workspace-context span{margin:0 7px}.workspace .welcome-card{background:#4a0e19;border-radius:14px;padding:30px}.welcome-kicker,.auth-description{color:#eee}.workspace .feature-card{padding:22px;border-radius:12px}.feature-icon{background:#4a0e19;color:white;width:40px;height:40px;margin-bottom:12px}.workspace .feature-card h3{margin:0 0 8px}.workspace .feature-card p{margin:0 0 12px}.workspace .feature-card a{margin-top:auto}.workflow-panel{margin:28px 0;background:white;border:1px solid var(--line);border-radius:12px;padding:22px}.workflow-panel h2{margin:0 0 18px}.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.workflow-grid h3{font-size:15px;margin:8px 0}.workflow-grid p{font-size:14px;color:var(--muted);margin:0}.step-number{font-size:13px;font-weight:750;color:var(--wine)}.auth .brand-panel{background:#4a0e19}.workspace .coming-soon{background:#eee;color:#555}
 @media(max-width:900px){.workspace-account{display:block;width:100%;margin-top:8px;padding-top:12px}.account-actions{display:flex;flex-wrap:wrap}.workspace-nav .side-link{font-size:13px}.account-heading{margin-bottom:4px}.workflow-grid{grid-template-columns:1fr}.workspace .welcome-card{padding:24px}}
+
+/* Center branding on authentication pages and dashboard sidebars. */
+.auth .brand-panel {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.auth .brand-panel .brand-logo,
+.auth .brand-panel p,
+.auth .brand-panel .auth-intro,
+.auth .brand-panel .auth-description {
+    width: 100%;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+.auth .brand-panel .auth-mark {
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+.workspace .workspace-nav > .workspace-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 100%;
+    gap: 12px;
+    padding: 0;
+    margin: 0 0 30px;
+    text-align: center;
+    overflow-wrap: normal;
+}
+.workspace .workspace-brand > span:last-child {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+.workspace .workspace-brand small {
+    display: block;
+    text-align: center;
+    margin-top: 5px;
+}
+.workspace .workspace-brand .brand-mark,
+.auth .brand-panel .auth-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    line-height: 1;
+    padding: 0;
+    text-align: center;
+}
+@media (max-width: 900px) {
+    .workspace .workspace-nav > .workspace-brand {
+        margin: 0 0 8px;
+    }
+}
