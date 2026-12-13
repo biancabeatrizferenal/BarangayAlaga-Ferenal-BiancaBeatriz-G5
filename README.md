@@ -38,6 +38,8 @@ These are intended demonstration credentials; verify all three on the deployed s
 | Frontend | HTML, CSS, Django Templates |
 | Database | PostgreSQL through Supabase |
 | Database Driver | Psycopg 3 |
+| Profile Photo Storage | Supabase Storage (private S3-compatible bucket) |
+| Media Storage Integration | django-storages and boto3 |
 | Development Environment | Visual Studio Code |
 | Version Control | Git and GitHub |
 | Automated Testing | Django Test Framework |
@@ -75,6 +77,15 @@ These are intended demonstration credentials; verify all three on the deployed s
 - Monitor appointment statistics
 
 Administrator appointment oversight is read-only.
+
+### Profile Photo Storage (implemented December 13, 2026)
+
+- Authenticated users can upload a JPG, PNG, or WebP profile photo up to 2 MB.
+- Django stores uploaded images in the private `profile-photos` Supabase Storage bucket using its S3-compatible API.
+- Temporary signed URLs display photos in My Profile and the sidebar without making the bucket public.
+- PostgreSQL retains the image file path in the existing `User.profile_photo` field; no schema change or database migration is required.
+- Object storage is independent of Render's temporary filesystem. Previously uploaded local-only photos may need to be uploaded again.
+- Resident upload, display and logout/login persistence were reported successful on the deployed site. Staff and administrator photo checks and persistence across an actual redeployment remain to be confirmed.
 
 ## Core Feature: Healthcare Appointment Booking and Management
 
@@ -212,6 +223,13 @@ DB_USER=your-database-user
 DB_PASSWORD=your-database-password
 DB_HOST=your-database-host
 DB_PORT=5432
+
+USE_SUPABASE_STORAGE=True
+SUPABASE_STORAGE_BUCKET=profile-photos
+SUPABASE_S3_ENDPOINT=your-s3-endpoint
+SUPABASE_S3_REGION=your-region
+SUPABASE_S3_ACCESS_KEY=your-access-key
+SUPABASE_S3_SECRET_KEY=your-secret-key
 ```
 
 Generate a Django secret key if needed:
@@ -219,6 +237,8 @@ Generate a Django secret key if needed:
 ```bash
 python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
+
+Set `USE_SUPABASE_STORAGE=False` for local filesystem storage, or configure the six storage variables to test the private hosted bucket. Keep all real credentials outside Git.
 
 The actual `.env` file must never be committed to GitHub.
 
@@ -522,6 +542,13 @@ DB_USER=your-database-user
 DB_PASSWORD=your-database-password
 DB_HOST=your-database-host
 DB_PORT=5432
+
+USE_SUPABASE_STORAGE=True
+SUPABASE_STORAGE_BUCKET=profile-photos
+SUPABASE_S3_ENDPOINT=your-s3-endpoint
+SUPABASE_S3_REGION=your-region
+SUPABASE_S3_ACCESS_KEY=your-access-key
+SUPABASE_S3_SECRET_KEY=your-secret-key
 ```
 
 The values above are configuration examples, not actual secrets. Use the actual hosted database connection values in Render. Never commit the real `.env` file. Production uses HTTPS, secure cookies, WhiteNoise for collected static assets, and SSL for PostgreSQL connections.
@@ -544,6 +571,7 @@ The values above are configuration examples, not actual secrets. Use the actual 
 - Local migration checks showed all migrations applied to the configured hosted database.
 - Active accounts exist for all three roles. Live login and core-feature checks must be confirmed before submission.
 - The 30 passing automated tests were recorded during PD3, before production configuration changes.
+- December 13, 2026: profile photo storage and UI changes were merged into `main` (commit `49a4a86`); resident profile photo upload and display were user-reported successful on Render. The storage change has not been covered by a new automated regression run.
 
 ## Known Limitations and Remaining Tasks
 
@@ -558,7 +586,7 @@ The following enhancements remain future work and are not included in the PD4 re
 ### Production Limitations
 
 - Free Render hosting may sleep during inactivity, causing a slower first request.
-- Persistent profile photo storage is not configured. Uploaded photos may not display in production or survive redeployment.
+- Uploaded profile photos now use Supabase Storage. Older local-only images may require re-uploading; persistence across an actual redeployment remains to be tested.
 
 ### Outstanding Issue
 
@@ -586,6 +614,7 @@ BarangayAlaga-Ferenal-BiancaBeatriz-G5-PD3.pdf
 
 - Public HTTPS deployment on Render
 - Hosted Supabase PostgreSQL database
+- Private Supabase Storage for uploaded profile photos (December 13, 2026 update)
 - Gunicorn and WhiteNoise production configuration
 - Automated production build script
 - Final Software Requirements Specification
