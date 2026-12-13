@@ -184,46 +184,39 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{% static 'css/alaga.css' %}">
 </head>
-<body>
+<body class="workspace page-resident_dashboard">
+<aside class="workspace-nav" aria-label="Main navigation">
+    <a class="workspace-brand" href="{% url 'dashboard' %}"><span class="brand-mark" aria-hidden="true">+</span><span>Barangay Alaga<small>COMMUNITY HEALTHCARE</small></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <a href="{% url 'dashboard' %}" class="side-link active" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    {% if request.user.role == 'resident' %}
+    <a href="{% url 'appointments:create' %}" class="side-link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>Book appointment</a>
+    <a href="{% url 'appointments:list' %}" class="side-link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>My appointments</a>
+    {% elif request.user.role == 'staff' %}
+    <a href="{% url 'appointments:staff_list' %}" class="side-link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>Manage appointments</a>
+    {% elif request.user.role == 'admin' %}
+    <a href="{% url 'appointments:admin_list' %}" class="side-link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>All appointments</a>
+    {% endif %}
+    <div class="workspace-account">
+      <div class="account-heading">{% if request.user.profile_photo %}<img class="account-initial" src="{{ request.user.profile_photo.url }}" alt="">{% else %}<span class="account-initial">{{ request.user.username|first|upper }}</span>{% endif %}<span class="account-name">{{ request.user.get_full_name|default:request.user.username }}<small>{{ request.user.get_role_display }}</small></span></div>
+      <div class="account-actions"><a href="{% url 'profile' %}" class="side-link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg>My profile</a><form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="side-link" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4v16h6M10 12h11m-4-4 4 4-4 4"/></svg>Log out</button></form></div>
+    </div>
+</aside>
 
     <nav class="navbar">
         <div class="brand">
             Barangay Alaga
         </div>
 
-        <div class="user-info">
-            <span>
-                {{ request.user.username }} | Resident
-            </span>
-
-            <a
-                href="{% url 'profile' %}"
-                class="profile-btn"
-            >
-                My Profile
-            </a>
-
-            <form
-                action="{% url 'logout' %}"
-                method="POST"
-                class="logout-form"
-            >
-                {% csrf_token %}
-
-                <button
-                    type="submit"
-                    class="logout-btn"
-                >
-                    Log Out
-                </button>
-            </form>
-        </div>
+        <div class="workspace-context">Resident portal <span> / </span> Dashboard</div>
     </nav>
 
     <main class="container">
 
         <section class="welcome-card">
+            <span class="welcome-kicker">YOUR COMMUNITY HEALTH PORTAL</span>
             <h1>
                 Welcome, {{ request.user.first_name|default:request.user.username }}!
             </h1>
@@ -232,6 +225,7 @@
                 Your community healthcare services,
                 all in one place.
             </p>
+        <a class="hero-action" href="{% url 'appointments:create' %}">Book an appointment <span aria-hidden="true">→</span></a>
         </section>
 
         <h2 class="section-title">
@@ -240,23 +234,9 @@
 
         <div class="card-grid">
 
-            <div class="feature-card">
-                <h3>
-                    My Profile
-                </h3>
+            
 
-                <p>
-                    View and update your personal
-                    information, contact details,
-                    and profile photo.
-                </p>
-
-                <a href="{% url 'profile' %}">
-                    Edit My Profile
-                </a>
-            </div>
-
-            <div class="feature-card">
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></span>
                 <h3>
                     Healthcare Appointments
                 </h3>
@@ -271,7 +251,7 @@
                 </a>
             </div>
 
-            <div class="feature-card">
+            <div class="feature-card"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg></span>
                 <h3>
                     Health Announcements
                 </h3>
@@ -288,6 +268,7 @@
 
         </div>
 
+    <section class="workflow-panel"><h2>Quick guide</h2><div class="workflow-grid"><div><span class="step-number">01</span><h3>Book a visit</h3><p>Choose a service and submit an appointment request.</p></div><div><span class="step-number">02</span><h3>Track your request</h3><p>Check your appointment status before visiting.</p></div><div><span class="step-number">03</span><h3>Prepare for your visit</h3><p>Bring any relevant information to your consultation.</p></div></div></section>
     </main>
 
 </body>
